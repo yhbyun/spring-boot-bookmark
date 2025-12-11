@@ -40,3 +40,22 @@ curl -u testuser2:password123 http://localhost:8080/api/bookmarks
 ## Notes
 - **CSRF**: Disabled for now to facilitate API testing. Will need to be enabled/configured for the SPA.
 - **Table Name**: `User` entity maps to `app_users` table to avoid reserved keyword conflicts.
+
+## Part 3: Frontend Verification (SPA)
+*Verified the React + Vite Frontend integration.*
+
+### 1. Access Frontend
+- **URL**: [http://localhost:5173](http://localhost:5173)
+- **Result**: Login page loads successfully.
+
+### 2. Login Flow
+- **Credentials**: `testuser2` / `password123`
+- **Action**: Enter credentials and click Login.
+- **Result**: Successfully redirects to the Bookmark List view. `auth_token` is stored in `localStorage`.
+
+### 3. Bookmark Management (UI)
+- **List**: Displays all bookmarks fetched from `/api/bookmarks`.
+- **Add**: Entering Title/URL/Description and clicking "Add" successfully creates a new bookmark and updates the list.
+- **Edit**: Clicking "Edit" opens inline form; saving updates the bookmark.
+- **Delete**: Clicking "Delete" removes the bookmark from the list.
+- **Logout**: Clicking "Logout" clears the token and returns to the Login page.
