@@ -37,6 +37,29 @@ curl -u testuser2:password123 http://localhost:8080/api/bookmarks
 ```
 **Result:** `200 OK` with list of bookmarks.
 
+### 4. CORS Verification
+*Verified Cross-Origin Resource Sharing negotiation.*
+
+**Preflight Request (OPTIONS):**
+```bash
+curl -v -X OPTIONS http://localhost:8080/api/bookmarks \
+-H "Origin: http://localhost:5173" \
+-H "Access-Control-Request-Method: POST" \
+-H "Access-Control-Request-Headers: Authorization, Content-Type"
+```
+**Result:** `200 OK` with headers:
+- `Access-Control-Allow-Origin: http://localhost:5173`
+- `Access-Control-Allow-Methods: GET,POST,PUT,DELETE,OPTIONS`
+- `Access-Control-Allow-Credentials: true`
+
+**Actual Request (GET with Origin):**
+```bash
+curl -v -H "Origin: http://localhost:5173" \
+-u testuser2:password123 \
+http://localhost:8080/api/bookmarks
+```
+**Result:** `200 OK` with `Access-Control-Allow-Origin: http://localhost:5173`.
+
 ## Notes
 - **CSRF**: Disabled for now to facilitate API testing. Will need to be enabled/configured for the SPA.
 - **Table Name**: `User` entity maps to `app_users` table to avoid reserved keyword conflicts.
