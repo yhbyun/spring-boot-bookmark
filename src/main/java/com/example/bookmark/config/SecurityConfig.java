@@ -27,6 +27,7 @@ public class SecurityConfig {
                 .requestMatchers("/api/login", "/api/register", "/error").permitAll()
                 .anyRequest().authenticated()
             )
+            .sessionManagement(session -> session.sessionCreationPolicy(org.springframework.security.config.http.SessionCreationPolicy.STATELESS))
             .httpBasic(withDefaults()); // Enable Basic Auth for testing
 
         return http.build();

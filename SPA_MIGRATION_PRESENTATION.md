@@ -48,6 +48,12 @@ public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
     http
         .cors(withDefaults())
         // ...
+        .authorizeHttpRequests(auth -> auth
+            .requestMatchers("/api/login", "/api/register", "/error").permitAll()
+            .anyRequest().authenticated()
+        )
+        // 세션 생성 정책: STATELESS (서버에 세션을 생성하지 않음)
+        .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .httpBasic(withDefaults());
     return http.build();
 }
