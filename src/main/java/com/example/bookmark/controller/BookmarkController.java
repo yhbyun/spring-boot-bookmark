@@ -20,6 +20,11 @@ public class BookmarkController {
         return bookmarkService.getAllBookmarks();
     }
 
+    @GetMapping("/{id}")
+    public Bookmark getBookmarkById(@PathVariable Long id) {
+        return bookmarkService.getBookmarkById(id);
+    }
+
     @Idempotent
     @PostMapping
     public Bookmark createBookmark(@RequestBody Bookmark bookmark) {
