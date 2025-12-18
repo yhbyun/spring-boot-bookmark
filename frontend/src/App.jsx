@@ -8,7 +8,7 @@ function App() {
 
   useEffect(() => {
     // Check if token exists in localStorage on load
-    const savedToken = localStorage.getItem('auth_token');
+    const savedToken = localStorage.getItem('jwtToken');
     if (savedToken) {
       setToken(savedToken);
     }
@@ -16,12 +16,12 @@ function App() {
 
   const handleLogin = (newToken) => {
     setToken(newToken);
-    localStorage.setItem('auth_token', newToken);
+    localStorage.setItem('jwtToken', newToken);
   };
 
   const handleLogout = () => {
     setToken(null);
-    localStorage.removeItem('auth_token');
+    localStorage.removeItem('jwtToken');
   };
 
   return (
@@ -33,7 +33,7 @@ function App() {
         {!token ? (
           <LoginPage onLogin={handleLogin} />
         ) : (
-          <BookmarkList token={token} onLogout={handleLogout} />
+          <BookmarkList onLogout={handleLogout} />
         )}
       </main>
     </div>

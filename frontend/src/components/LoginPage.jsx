@@ -9,19 +9,13 @@ function LoginPage({ onLogin }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      // Basic Auth requires base64 encoding of username:password
-      const token = btoa(`${username}:${password}`);
-
-      // Test the credentials by calling an API endpoint
-      await apiClient.get('/bookmarks', {
-        headers: {
-          Authorization: `Basic ${token}`,
-        },
+      const response = await apiClient.post('/login', {
+        username,
+        password,
       });
 
-      // If successful, store the token (in memory or context for this session)
-      // Note: For a real app, we might use a more secure way or rely on session cookies if the backend sets them.
-      // Since we are using Basic Auth for this demo, we'll pass the token up.
+      const { token } = response.data;
+      localStorage.setItem('jwtToken', token);
       onLogin(token);
     } catch (err) {
       setError('Login failed. Please check your credentials.');

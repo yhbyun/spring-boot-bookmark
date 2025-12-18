@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import apiClient from '../api/axios';
 
-function BookmarkList({ token, onLogout }) {
+function BookmarkList({ onLogout }) {
   const [bookmarks, setBookmarks] = useState([]);
   const [newBookmark, setNewBookmark] = useState({ title: '', url: '', description: '' });
   const [editingId, setEditingId] = useState(null);
@@ -13,9 +13,7 @@ function BookmarkList({ token, onLogout }) {
 
   const fetchBookmarks = async () => {
     try {
-      const response = await apiClient.get('/bookmarks', {
-        headers: { Authorization: `Basic ${token}` }
-      });
+      const response = await apiClient.get('/bookmarks');
       setBookmarks(response.data);
     } catch (error) {
       console.error('Error fetching bookmarks:', error);
@@ -25,9 +23,7 @@ function BookmarkList({ token, onLogout }) {
   const handleAdd = async (e) => {
     e.preventDefault();
     try {
-      await apiClient.post('/bookmarks', newBookmark, {
-        headers: { Authorization: `Basic ${token}` }
-      });
+      await apiClient.post('/bookmarks', newBookmark);
       setNewBookmark({ title: '', url: '', description: '' });
       fetchBookmarks();
     } catch (error) {
@@ -38,9 +34,7 @@ function BookmarkList({ token, onLogout }) {
   const handleDelete = async (id) => {
     if (!window.confirm('Are you sure?')) return;
     try {
-      await apiClient.delete(`/bookmarks/${id}`, {
-        headers: { Authorization: `Basic ${token}` }
-      });
+      await apiClient.delete(`/bookmarks/${id}`);
       fetchBookmarks();
     } catch (error) {
       console.error('Error deleting bookmark:', error);
@@ -60,9 +54,7 @@ function BookmarkList({ token, onLogout }) {
   const handleUpdate = async (e) => {
     e.preventDefault();
     try {
-      await apiClient.put(`/bookmarks/${editingId}`, editForm, {
-        headers: { Authorization: `Basic ${token}` }
-      });
+      await apiClient.put(`/bookmarks/${editingId}`, editForm);
       setEditingId(null);
       fetchBookmarks();
     } catch (error) {
